@@ -1,7 +1,7 @@
 
 FROM tomcat:9.0-jdk17-temurin
 
-COPY ["vehicle backend/vechicle_backend.war", "/usr/local/tomcat/webapps/ROOT.war"]
+COPY ["vehicle backend/vehicle_backend.war", "/usr/local/tomcat/webapps/ROOT.war"]
 
 EXPOSE 8080
 

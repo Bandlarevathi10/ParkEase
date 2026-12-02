@@ -1,6 +1,6 @@
 
 const API_URL =
-    "http://localhost:8081/vehicle_backend/ParkingControllerr?paymentAction=view";
+    "https://parkeaseee.onrender.com/ParkingControllerr?paymentAction=view";
 
 let allPayments = [];
 

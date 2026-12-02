@@ -33,7 +33,7 @@ complaintForm.addEventListener("submit", async function(event) {
         message.textContent = "Submitting complaint...";
 
         const response = await fetch(
-            "http://localhost:8081/vehicle_backend/Gateway",
+            "https://parkeaseee.onrender.com/Gateway",
             {
                 method: "POST",
                 credentials: "include",

@@ -11,7 +11,7 @@ async function loadDashboard() {
     try {
 
         const response = await fetch(
-            "http://localhost:8081/vehicle_backend/DashboardControllerr",
+            "https://parkeaseee.onrender.com/DashboardControllerr",
             {
                 method: "GET",
                 credentials: "include"
@@ -173,7 +173,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 function loadLoggedUserName() {
 
-    fetch("http://localhost:8081/vehicle_backend/UserProfileController", {
+    fetch("https://parkeaseee.onrender.com/UserProfileController", {
         method: "GET",
         credentials: "include"
     })
@@ -204,7 +204,7 @@ async function loadDashboard() {
     try {
 
         const response = await fetch(
-            "http://localhost:8081/vehicle_backend/DashboardControllerr",
+            "https://parkeaseee.onrender.com/DashboardControllerr",
             {
                 method: "GET",
                 credentials: "include"

@@ -1,8 +1,8 @@
+
 package com;
 
 import java.io.IOException;
 import javax.servlet.ServletException;
-import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -12,69 +12,72 @@ import com.model.data.Userdataa;
 import com.model.service.UserServicee;
 
 public class LoginControllerr extends HttpServlet {
-		UserServicee service =new UserServicee();
-	protected void doPost(HttpServletRequest request,HttpServletResponse response)throws ServletException, IOException {
-		 
 
-	        request.setCharacterEncoding("UTF-8");
+    UserServicee service = new UserServicee();
 
-	        String email = request.getParameter("email");
-	        String password = request.getParameter("password");
+    protected void doPost(HttpServletRequest request,
+                          HttpServletResponse response)
+                          throws ServletException, IOException {
 
-	        if (email == null || password == null ||
-	                email.trim().isEmpty() || password.trim().isEmpty()) {
+        request.setCharacterEncoding("UTF-8");
 
-	            response.sendRedirect(
-	                "http://localhost:5501/login.html?status=empty"
-	            );
-	            return;
-	        }
+        String email = request.getParameter("email");
+        String password = request.getParameter("password");
 
-	        email = email.trim();
+        if (email == null || password == null ||
+                email.trim().isEmpty() || password.trim().isEmpty()) {
 
-	        Userdataa user = service.loginUser(email, password);
+            response.sendRedirect(
+                "https://parkease-frontend-wqtr.onrender.com/login.html?status=empty"
+            );
+            return;
+        }
 
-	        if (user != null) {
+        email = email.trim();
 
-	            HttpSession session = request.getSession(true);
+        Userdataa user = service.loginUser(email, password);
 
-	            session.setAttribute("userId", user.getUserId());
-	            session.setAttribute("userName", user.getFullName());
-	            session.setAttribute("userEmail", user.getEmail());
-	            session.setAttribute("userPhone", user.getPhone());
-	            session.setAttribute("userRole", user.getRole());
+        if (user != null) {
 
-	            session.setMaxInactiveInterval(30 * 60);
+            HttpSession session = request.getSession(true);
 
-	            System.out.println("LOGIN SUCCESSFUL");
-	            System.out.println("USER ID: " + user.getUserId());
+            session.setAttribute("userId", user.getUserId());
+            session.setAttribute("userName", user.getFullName());
+            session.setAttribute("userEmail", user.getEmail());
+            session.setAttribute("userPhone", user.getPhone());
+            session.setAttribute("userRole", user.getRole());
 
-	            if ("OWNER".equalsIgnoreCase(user.getRole())) {
+            session.setMaxInactiveInterval(30 * 60);
 
-	                response.sendRedirect(
-	                    "http://localhost:5501/owner-dashboard.html"
-	                );
+            System.out.println("LOGIN SUCCESSFUL");
+            System.out.println("USER ID: " + user.getUserId());
 
-	            } else if ("USER".equalsIgnoreCase(user.getRole())) {
+            if ("OWNER".equalsIgnoreCase(user.getRole())) {
 
-	                response.sendRedirect(
-	                    "http://localhost:5501/user-dashboard.html"
-	                );
+                response.sendRedirect(
+                    "https://parkease-frontend-wqtr.onrender.com/owner-dashboard.html"
+                );
 
-	            } else {
+            } else if ("USER".equalsIgnoreCase(user.getRole())) {
 
-	                session.invalidate();
+                response.sendRedirect(
+                    "https://parkease-frontend-wqtr.onrender.com/user-dashboard.html"
+                );
 
-	                response.sendRedirect(
-	                    "http://localhost:5501/login.html?status=invalidRole"
-	                );
-	            }
+            } else {
 
-	        } else {
+                session.invalidate();
 
-	            response.sendRedirect(
-	                "http://localhost:5501/login.html?status=invalid"
-	            );
-	        }
-	    }
+                response.sendRedirect(
+                    "https://parkease-frontend-wqtr.onrender.com/login.html?status=invalidRole"
+                );
+            }
+
+        } else {
+
+            response.sendRedirect(
+                "https://parkease-frontend-wqtr.onrender.com/login.html?status=invalid"
+            );
+        }
+    }
 }
